@@ -1,10 +1,8 @@
 # Calculadoras con baterías
 
-> **Estado (diciembre de 2026):** en despliegue. Antes de prometer nada, comprueba en
-> `public-view` si existe `advancedSolarFormConfig.calculatorType`. Si no existe, la cuenta solo
-> tiene calculadora fotovoltaica.
-
-`calculatorType` (configurado por el instalador en su SolarForm):
+Mira `advancedSolarFormConfig.calculatorType` en `public-view` (si no existe, la cuenta solo tiene
+calculadora fotovoltaica). Lo configura el instalador en su SolarForm, junto con las opciones de
+batería (`batteryOptions`: batería y precio instalada).
 
 | Valor | Qué hace la calculadora |
 | --- | --- |
@@ -14,19 +12,35 @@
 
 ## Fotovoltaica con baterías (`solarWithBatteries`)
 
-La estimación normal (`POST /v2/solar-form/estimates`) devuelve además
-`data.batteryProposal = { baseline, recommendedKey, options: [{ key, price, description, imageUrl, … }] }`:
-cada opción con su ahorro, retorno y autoconsumo, y la recomendada en `recommendedKey`. Píntalas
-como tarjetas para comparar, con la recomendada destacada; las opciones salen de la configuración
-del instalador (`batteryOptions`: batería + precio instalada).
-
-Guardar el lead **con la batería elegida** aún no está disponible por la v2: guarda el lead normal
-(`save=true`) y añade la opción elegida en `comments` (p. ej. «Batería elegida: <description>»).
+1. La estimación normal (`POST /v2/solar-form/estimates`, sin `save`) devuelve además
+   `data.batteryProposal = { baseline, recommendedKey, options: [{ key, price, description, imageUrl, … }] }`:
+   ahorro, retorno y autoconsumo de cada opción, y la recomendada en `recommendedKey`.
+2. Píntalas como tarjetas para comparar, con la recomendada destacada y seleccionada por defecto.
+3. Al enviar el lead, repite la estimación con `?save=true&email=…` y
+   `"selectedBatteryOptionKey": "<key elegida>"`: el estudio se guarda con esa batería y su precio.
 
 ## Solo baterías (`batteriesOnly`)
 
-Por la v2, hoy solo se puede **calcular**, no guardar el lead:
-`POST /v2/calculations/battery-proposal` (permiso `calculations:write`, que la clave de calculadora
-no tiene). Si el usuario lo necesita ya, explícale la limitación y ofrécele recoger el lead con el
-formulario de contacto de la web hasta que esté disponible. Revisa https://docs.suntropy.ai/baterias
-por si ya hay ruta de guardado.
+`POST /v2/solar-form/battery-proposal` (misma clave `solar-form:write`):
+
+```json
+{
+  "consumption": { "monthlySpending": 90 },
+  "tariff": { "atrTariff": "2.0TD" },
+  "selectedBatteryOptionKey": "b10",
+  "clientDetails": { "identifier": "Ana", "surname": "López", "phoneNumber": "600000000" },
+  "referenceId": "web:misolar.es"
+}
+```
+
+- `consumption`: uno de `monthlySpending` (€/mes), `monthlyKwh` (12 valores), `byPeriodKwh`
+  (`{ p1, p2, p3 }`) o `annualKwh`. Empieza por el gasto mensual: es lo que sabe todo el mundo.
+- `tariff` es opcional (por defecto 2.0TD y los precios de referencia del instalador).
+- Sin `save`: devuelve `baseline`, `options` (con `key`, `price`, ahorro, retorno…) y `recommendedKey`.
+- Con `?save=true&email=…` y `selectedBatteryOptionKey`: crea el estudio de baterías (el lead).
+  Mismas reglas que en `api.md` § 3: una sola vez, y si no se guarda, `422 NOT_ENOUGH_CREDITS` o
+  `LEAD_NOT_SAVED`.
+- `409 NOT_A_BATTERY_CALCULATOR` si la calculadora de la cuenta no es de solo baterías.
+
+La lectura de la factura con IA de la calculadora oficial no está en la API: pide el gasto o el
+consumo a mano.

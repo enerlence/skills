@@ -95,14 +95,13 @@ La misma llamada con `?save=true&email=<correo>`:
 
 Reglas:
 - **Una sola vez por lead.** No es idempotente: repetir crea otro estudio, otro crédito, otros correos.
-- **Nunca mandes `email` sin `save=true`**: si el cálculo falla, se envía al instalador un aviso de
-  «presupuesto incompleto».
-- **Comprueba `data.solarStudyMetadataId`** en la respuesta: si falta, el lead **no** se ha guardado
-  (pasa, por ejemplo, si la cuenta no tiene créditos de estudio, aunque responda 200). Trátalo como error
-  y ofrece la vía de contacto alternativa.
+- Manda `email` solo junto con `save=true` (sin guardar, la API no envía ningún correo).
+- Si el lead no se puede guardar, la respuesta **nunca es 200**: `422 NOT_ENOUGH_CREDITS` (la cuenta se
+  ha quedado sin créditos de estudio; no se envía ningún correo) o `422 LEAD_NOT_SAVED`. Muestra la vía
+  de contacto alternativa y avisa al instalador. Con éxito, `data.solarStudyMetadataId` trae el id.
 - Si viene `data.shareableUrl`, enséñala («Ver tu propuesta»).
-- Los leads creados por la API **no disparan** hoy los webhooks/automatizaciones de «nuevo SolarForm».
-  Si el instalador depende de ellos para su CRM, avísale.
+- El lead dispara el evento «nuevo SolarForm»: los webhooks y automatizaciones del instalador (su CRM)
+  lo reciben como los de su calculadora oficial.
 
 ## 4. Respuesta: qué mostrar
 
@@ -117,16 +116,16 @@ respuesta** a lo que pinta el formulario antes de mandarla al navegador.
 | Autoconsumo | `(totalProduction − results.totalExcesses) / totalProduction × 100` | % |
 | Cobertura | `results.totalConsumptionCoverage` | % |
 | Ahorro anual | `results.totalSavings + (economicResults.excessesCompensation ?? 0)`; con batería, `batteriesResults.totalSavings` | €/año |
-| Precio | `economicResults.totalCost × (1 + margen/100) × (1 + IVA/100)` − descuentos | € |
-| Retorno | precio / ahorro anual | años |
+| Precio final | `pricing.finalPrice` (margen, impuestos y descuentos ya aplicados) | € |
+| Retorno | `pricing.finalPrice` / ahorro anual | años |
 | Ahorro en la vida útil | Σ `economicResults.yearlyEconomicBalance[].savings` | € |
 | Kit | `solarKit.identifier`, `solarKit.imageUrl` | |
 
-**El precio:** `economicResults.totalCost` **no** lleva margen ni impuestos. Margen (`margen`) e
-impuestos (`includeTaxes`, `taxesPercentage`) están en `GET /v2/settings/solar-form/parameters`, que
-la clave de la web no puede leer: léelos una vez con la clave de preparación y guárdalos en la
-configuración del servidor, o pregunta al instalador qué precio final quiere mostrar. Si
-`hideFinalProjectPrice` está activo en `public-view`, no muestres precio.
+**El precio:** usa `data.pricing` (`finalPrice`, `priceBeforeDiscounts`, `discounts`,
+`taxesIncluded`, `taxesPercentage`, `peakPowerKwp`): es el mismo precio que enseña la calculadora
+oficial. **No** uses `economicResults.totalCost`, que no lleva margen ni impuestos. Si
+`taxesIncluded` es `false`, di «+ IVA». Si `hideFinalProjectPrice` está activo en `public-view`, no
+muestres precio.
 
 **Gráfico mensual (opcional):** `consumption`, `surfaces[].production`, `results.excessesCurve`
 son curvas horarias `{ days: [{ date, valuesList: { "1": kWh, …, "24": kWh } }] }`: agrúpalas por
