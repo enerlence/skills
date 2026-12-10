@@ -8,11 +8,11 @@ empezar la lista.
 - [ ] Ninguna variable con la clave lleva prefijo público (`NEXT_PUBLIC_`, `VITE_`, `PUBLIC_`, `NUXT_PUBLIC_`, `REACT_APP_`, `EXPO_PUBLIC_`).
 - [ ] En la pestaña Red del navegador, ninguna petición va a `api.suntropy.ai`: todas van a las rutas propias de la web.
 - [ ] Las rutas propias solo aceptan las 2-3 operaciones de la calculadora; una ruta inventada (p. ej. `/api/solar-calculator/../studies`) da 404.
-- [ ] `GET /v2/me` con la clave de la web devuelve solo `["solar-form:write"]` (o, si no hubo más remedio, los permisos documentados en `claves.md`).
+- [ ] `GET /v2/me` con la clave de la web devuelve solo `["solar-form:write"]`.
 - [ ] La clave de preparación, si se usó, no está en ningún archivo y el usuario sabe que debe revocarla.
 
 ## Coste
-- [ ] Cargar la página no llama a Suntropy (configuración cacheada): compruébalo en los logs del servidor recargando 3 veces.
+- [ ] Recargar la página con la caché vigente no llama a Suntropy: compruébalo en los logs del servidor recargando 3 veces.
 - [ ] Teclear o mover controles no llama a la API; solo el botón «Calcular».
 - [ ] El botón se deshabilita durante la petición; un doble clic hace una sola llamada.
 - [ ] Captcha verificado en el servidor, límite por IP y honeypot activos.

@@ -38,8 +38,7 @@ batería (`batteryOptions`: batería y precio instalada).
 - `tariff` es opcional (por defecto 2.0TD y los precios de referencia del instalador).
 - Sin `save`: devuelve `baseline`, `options` (con `key`, `price`, ahorro, retorno…) y `recommendedKey`.
 - Con `?save=true&email=…` y `selectedBatteryOptionKey`: crea el estudio de baterías (el lead).
-  Mismas reglas que en `api.md` § 3: una sola vez, y si no se guarda, `422 NOT_ENOUGH_CREDITS` o
-  `LEAD_NOT_SAVED`.
+  El guardado y las actualizaciones por API usan cero soles. El instalador confirma el coste de su tarifa al abrir el editor web. En un guardado correcto comprueba `data.studyId` y `data.batteryStudyMetadataId`. Si falla, muestra un error de envío.
 - `409 NOT_A_BATTERY_CALCULATOR` si la calculadora de la cuenta no es de solo baterías.
 
 La lectura de la factura con IA de la calculadora oficial no está en la API: pide el gasto o el

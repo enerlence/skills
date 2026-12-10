@@ -50,7 +50,7 @@ curl -s -X POST "$API/api-gateway/device/token" -H 'Content-Type: application/js
 | `slow_down` | Sumar 5 s al intervalo |
 | `access_denied` | Lo han denegado: para y pregunta al usuario |
 | `expired_token` | Pasaron 10 min: pide un código nuevo |
-| `invalid_client` / `invalid_scope` | El servidor aún no conoce este `client_id` o permiso: usa `client_id: "suntropy-cli"` y, si sigue fallando, pide `["studies:write", "settings:read"]` y avisa al usuario de que esa clave tiene más permisos de los necesarios |
+| `invalid_client` / `invalid_scope` | Comprueba el OpenAPI y el entorno de destino. Si el permiso de calculadora aún no está disponible, deja pendiente la conexión y prueba el formulario con datos de ejemplo. |
 
 4. Guarda la clave **directamente** en el sitio de secretos de la web (`.env.local`, secreto del
    hosting, `wp-config.php`…). No la imprimas entera en la conversación ni la escribas en archivos
@@ -71,8 +71,7 @@ Necesita una cuenta de Suntropy (el plan gratuito sirve para empezar). Mándale 
 ## Alternativa manual
 
 Un administrador también puede crear la clave en **Configuración → Automatizaciones → API pública**,
-marcando solo «Calculadora solar en tu web (SolarForm)». Si te la pega en el chat, guárdala en los
-secretos y recomiéndale rotarla después.
+marcando solo «Calculadora solar en tu web (SolarForm)». Pídele que introduzca la clave directamente en el gestor de secretos de su hosting.
 
 ## Clave de preparación
 

@@ -21,7 +21,7 @@ Qué tipo de calculadora: <solo fotovoltaica | fotovoltaica con baterías | solo
 Integra la calculadora en el código y el diseño de mi web, con su tecnología actual (nada de
 iframes). La clave de Suntropy nunca puede llegar al navegador. Consígueme la clave con el login
 por navegador que explica la skill; no me pidas contraseñas. Al terminar, pasa la comprobación
-final de la skill y explícame qué has cambiado, cuánto cuesta cada visita y cómo poner la clave
+final de la skill y explícame qué has cambiado, cuántas peticiones correctas hace una estimación con y sin envío del contacto, cuánto saldo compartido consume y cuándo se piden soles para editar el estudio en Suntropy y cómo poner la clave
 en producción.
 ```
 

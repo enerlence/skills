@@ -38,7 +38,7 @@ Query: solo `save` (`true`/`false`) y `email`. Cualquier otro parámetro da `400
 
 Hay otros campos admitidos que el servidor ignora o recalcula (`atrTariff`, `energyPrices`, …): no los mandes.
 
-### Cuerpo mínimo probado en el código («dirección + gasto mensual»)
+### Cuerpo probado en dev con una cuenta configurada en España («dirección + gasto mensual»)
 
 ```json
 {
@@ -89,15 +89,14 @@ El tipo principal de cada componente debe ir primero en `types`.
 
 La misma llamada con `?save=true&email=<correo>`:
 - crea un estudio solar en Suntropy marcado como lead de SolarForm (ese estudio **es** el lead);
-- gasta 1 crédito de estudio de la cuenta;
+- el estudio fotovoltaico se crea con cero soles y se puede consultar y actualizar por API. Para editarlo en la aplicación, el usuario confirma una vez el coste de desbloqueo de su tarifa;
 - envía los correos configurados (aviso al instalador; al cliente, el enlace a su propuesta o la
   confirmación), **solo si el email va en la query**.
 
 Reglas:
-- **Una sola vez por lead.** No es idempotente: repetir crea otro estudio, otro crédito, otros correos.
+- **Una sola vez por lead.** No es idempotente: repetir crea otro estudio y puede volver a activar las notificaciones.
 - Manda `email` solo junto con `save=true` (sin guardar, la API no envía ningún correo).
-- Si el lead no se puede guardar, la respuesta **nunca es 200**: `422 NOT_ENOUGH_CREDITS` (la cuenta se
-  ha quedado sin créditos de estudio; no se envía ningún correo) o `422 LEAD_NOT_SAVED`. Muestra la vía
+- Si el lead no se puede guardar, trata la respuesta de error (por ejemplo `422 LEAD_NOT_SAVED`) como un envío fallido. Muestra la vía
   de contacto alternativa y avisa al instalador. Con éxito, `data.solarStudyMetadataId` trae el id.
 - Si viene `data.shareableUrl`, enséñala («Ver tu propuesta»).
 - El lead dispara el evento «nuevo SolarForm»: los webhooks y automatizaciones del instalador (su CRM)

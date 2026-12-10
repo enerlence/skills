@@ -16,9 +16,9 @@ Suntropy. Tú construyes el formulario **dentro de la web existente**, con su te
    llama a rutas propias. → `references/arquitectura.md`
 2. **Clave mínima:** solo `solar-form:write`, obtenida con el login por navegador. No pidas
    contraseñas. → `references/claves.md`
-3. **Cada petición cuesta dinero al instalador.** Configuración cacheada, estimación solo al pulsar
+3. **Solo las peticiones de uso completadas con HTTP 2xx consumen saldo.** Configuración cacheada, estimación solo al pulsar
    «Calcular», captcha, límite por IP, `save=true` una sola vez. → `references/costes-y-abuso.md`
-4. **Consumo mensual, no anual**, y siempre con su unidad (`monthlySpending` en € o
+4. **En la estimación fotovoltaica pide consumo mensual**, y siempre con su unidad (`monthlySpending` en € o
    `monthlyConsumption` en kWh). → `references/api.md`
 5. **Nada inventado:** precios, kits y textos legales salen de la cuenta o del instalador. Pregunta.
 
