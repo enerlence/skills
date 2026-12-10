@@ -89,7 +89,7 @@ El tipo principal de cada componente debe ir primero en `types`.
 
 La misma llamada con `?save=true&email=<correo>`:
 - crea un estudio solar en Suntropy marcado como lead de SolarForm (ese estudio **es** el lead);
-- el estudio fotovoltaico se crea con cero soles y se puede consultar y actualizar por API. Para editarlo en la aplicación, el usuario confirma una vez el coste de desbloqueo de su tarifa;
+- el estudio fotovoltaico se crea con cero soles y se puede consultar y actualizar por API. Para editarlo en la aplicación, el usuario confirma el desbloqueo por **1 sol** una sola vez por estudio para toda la cuenta;
 - envía los correos configurados (aviso al instalador; al cliente, el enlace a su propuesta o la
   confirmación), **solo si el email va en la query**.
 
